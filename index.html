@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111316" />
+    <title>Chalet Blanc 2027</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --white: #f8fafc;
+        --muted: rgba(248, 250, 252, 0.68);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(5, 8, 12, 0.20), rgba(4, 7, 10, 0.82)),
+          radial-gradient(circle at 50% 35%, rgba(93, 141, 157, 0.30), transparent 38%),
+          linear-gradient(135deg, #07131c, #233844 48%, #0c1015);
+        color: var(--white);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(rgba(3, 7, 10, 0.22), rgba(3, 7, 10, 0.76)), url('./958774801_1686958059405725_6115010159032905412_n.jpg') center / cover no-repeat;
+      }
+
+      main {
+        width: min(92vw, 880px);
+        padding: 2.25rem 1.5rem;
+        text-align: center;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
+      }
+
+      h1 {
+        margin: 0 0 1.5rem;
+        font-size: clamp(2rem, 7vw, 4.5rem);
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        line-height: 1;
+      }
+
+      #countdown {
+        display: flex;
+        justify-content: center;
+        gap: clamp(0.55rem, 2.5vw, 1.5rem);
+      }
+
+      .unit {
+        min-width: clamp(4rem, 13vw, 8rem);
+        padding: 1rem 0.45rem;
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 0.45rem;
+        background: rgba(7, 12, 16, 0.34);
+        backdrop-filter: blur(3px);
+      }
+
+      .number {
+        display: block;
+        font-size: clamp(2rem, 7vw, 4.8rem);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .label {
+        display: block;
+        margin-top: 0.55rem;
+        color: var(--muted);
+        font-size: clamp(0.62rem, 1.5vw, 0.85rem);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      #message { min-height: 1.25rem; margin: 1.1rem 0 0; color: var(--muted); }
+
+      footer { position: fixed; right: 1rem; bottom: 0.8rem; }
+      footer a { color: rgba(255,255,255,0.62); font-size: 0.72rem; text-decoration: none; }
+      footer a:hover, footer a:focus-visible { color: white; text-decoration: underline; }
+
+      @media (max-width: 480px) {
+        #countdown { gap: 0.35rem; }
+        .unit { min-width: 0; flex: 1; padding: 0.8rem 0.15rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>CHALET BLANC 2027</h1>
+      <section id="countdown" aria-label="Décompte avant Chalet Blanc 2027">
+        <div class="unit"><span class="number" id="days">00</span><span class="label">jours</span></div>
+        <div class="unit"><span class="number" id="hours">00</span><span class="label">heures</span></div>
+        <div class="unit"><span class="number" id="minutes">00</span><span class="label">minutes</span></div>
+        <div class="unit"><span class="number" id="seconds">00</span><span class="label">secondes</span></div>
+      </section>
+      <p id="message" aria-live="polite"></p>
+    </main>
+
+    <audio id="music" src="./alaclair_132.mp3" autoplay loop preload="auto"></audio>
+    <footer>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=25+Chemin+Blanc%2C+Stoneham-et-Tewkesbury%2C+QC" target="_blank" rel="noopener noreferrer">25, chemin Blanc · Stoneham</a>
+    </footer>
+
+    <script>
+      // 16 h 20 à Montréal le 22 janvier 2027 = 21:20 UTC (EST).
+      const target = new Date('2027-01-22T21:20:00Z').getTime();
+      const ids = ['days', 'hours', 'minutes', 'seconds'];
+      const music = document.getElementById('music');
+
+      function renderCountdown() {
+        let remaining = target - Date.now();
+        const isOver = remaining <= 0;
+        remaining = Math.max(0, remaining);
+        const values = [
+          Math.floor(remaining / 86400000),
+          Math.floor((remaining / 3600000) % 24),
+          Math.floor((remaining / 60000) % 60),
+          Math.floor((remaining / 1000) % 60),
+        ];
+        ids.forEach((id, index) => document.getElementById(id).textContent = String(values[index]).padStart(2, '0'));
+        document.getElementById('message').textContent = isOver ? 'Le chalet est commencé.' : 'Rendez-vous au chalet.';
+      }
+
+      // Les navigateurs peuvent bloquer l'autoplay avec son : le premier clic/tap démarre alors la chanson.
+      music.play().catch(() => document.addEventListener('pointerdown', () => music.play(), { once: true }));
+      renderCountdown();
+      setInterval(renderCountdown, 1000);
+    </script>
+  </body>
+</html>
