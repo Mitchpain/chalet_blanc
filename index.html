@@ -29,11 +29,14 @@
       }
 
       body {
-        background: linear-gradient(rgba(3, 7, 10, 0.22), rgba(3, 7, 10, 0.76)), url('./958774801_1686958059405725_6115010159032905412_n.jpg') center / cover no-repeat;
+        background: linear-gradient(rgba(3, 7, 10, 0), rgba(3, 7, 10, 0)), url('./958774801_1686958059405725_6115010159032905412_n.jpg') center / contain no-repeat;
       }
 
       main {
-        width: min(92vw, 880px);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         padding: 2.25rem 1.5rem;
         text-align: center;
         text-shadow: 0 2px 18px rgba(0, 0, 0, 0.58);
@@ -41,10 +44,11 @@
 
       h1 {
         margin: 0 0 1.5rem;
-        font-size: clamp(2rem, 7vw, 4.5rem);
+        font-size: clamp(3rem, 7vw, 4.5rem);
         font-weight: 800;
         letter-spacing: 0.13em;
         line-height: 1;
+          animation: colorRotate 6s linear 0s infinite;
       }
 
       #countdown {
@@ -79,6 +83,33 @@
         text-transform: uppercase;
       }
 
+      .rainbow {
+  text-align: center;
+  text-decoration: underline;
+  font-size: 32px;
+  font-family: monospace;
+  letter-spacing: 5px;
+  animation: colorRotate 6s linear 0s infinite;
+}
+
+@keyframes colorRotate {
+  from {
+    color: #6666ff;
+  }
+  10% {
+    color: #0099ff;
+  }
+  50% {
+    color: #00ff00;
+  }
+  75% {
+    color: #ff3399;
+  }
+  100% {
+    color: #6666ff;
+  }
+}
+
       #message { min-height: 1.25rem; margin: 1.1rem 0 0; color: var(--muted); }
 
       footer { position: fixed; right: 1rem; bottom: 0.8rem; }
@@ -94,6 +125,7 @@
   <body>
     <main>
       <h1>CHALET BLANC 2027</h1>
+      <section>
       <section id="countdown" aria-label="Décompte avant Chalet Blanc 2027">
         <div class="unit"><span class="number" id="days">00</span><span class="label">jours</span></div>
         <div class="unit"><span class="number" id="hours">00</span><span class="label">heures</span></div>
@@ -101,6 +133,8 @@
         <div class="unit"><span class="number" id="seconds">00</span><span class="label">secondes</span></div>
       </section>
       <p id="message" aria-live="polite"></p>
+      </section>
+
     </main>
 
     <audio id="music" src="./alaclair_132.mp3" autoplay loop preload="auto"></audio>
